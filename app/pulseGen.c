@@ -19,10 +19,6 @@
 
 // -------- DEFINITIONS ----------
 
-#define MIN_PERIOD				20
-#define MAX_PERIOD				1000
-#define MAX_AMPLITUDE	   		200
-
 
 #define CONFIG_SPI_DAC()		SPCR = B(SPE) | B(MSTR)			// 8MHz/4 
 #define SPI_DONE()			(BITS_TRUE( SPSR, B(SPIF) ))

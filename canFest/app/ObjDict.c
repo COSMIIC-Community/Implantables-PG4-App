@@ -72,7 +72,7 @@ UNS8 Diagnostic_3V3 = 0x00;
 UNS8 CommandValues[8] =
 {0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};
 UNS8 Channel_Config_AmpMax[8] = 
-{0x00, 0xC8, 0x00, 0xC8, 0x00, 0xC8, 0x00, 0xC8};		/* Mapped at index 0x3210, subindex 0x01 */
+{0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00};	/* Mapped at index 0x3210, subindex 0x01, Read Only, copied from protected flash */
 UNS16 Channel_Config_Period[4] = 
 {0x0053, 0x0053, 0x0053, 0x0053};		      /* Mapped at index 0x3210, subindex 0x02 */
 UNS16 Channel_StimVOS = 2040;   /* units in DAC bits ~ VOS*60, Mapped at index 0x3210, subindex 0x03  */
@@ -578,7 +578,7 @@ $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
                     const subindex ObjDict_Index3210[] = 
                      {
                        { RO, uint8, sizeof (UNS8), (void*)&ObjDict_highestSubIndex_obj3210 },
-                       { RW, uint8, 8, (void*)&Channel_Config_AmpMax[0] },
+                       { RO, uint8, 8, (void*)&Channel_Config_AmpMax[0] },
                        { RW, uint16, 4*2, (void*)&Channel_Config_Period[0] },
                        { RW, uint16, sizeof (UNS16), (void*)&Channel_StimVOS},
                        { RW, uint16, sizeof (UNS16), (void*)&Channel_MinVOS},

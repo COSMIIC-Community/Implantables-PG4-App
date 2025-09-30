@@ -177,7 +177,10 @@ void processNMTstateChange(CO_Data* d, Message *m)
         
        case NMT_Do_Restore_Cmd:  
           if (d->nodeState == Waiting)
+          {
             RestoreValues();
+            SetMaxPulse(); //overwrites what's in restore list with what is in protected flash parameters
+          }
           break;
        
         case NMT_Init_NV_Memory: //JML: why? what for

@@ -23,6 +23,7 @@ void InitStimTaskValues( void );
 void ClearActivePattern( UNS8 ch );
 void ClearAllActivePatterns( void );
 void TransferPatternEEPROM ( UNS8 patternID, UNS8 write );
+void SetMaxPulse( void);
 
 
 #endif

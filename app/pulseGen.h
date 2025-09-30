@@ -8,6 +8,7 @@
 
 #define MAX_PULSE_CHAN			4
 
+#define MAX_AMPLITUDE	   		200
 #define MIN_PULSE_PERIOD		20
 #define MAX_PULSE_PERIOD		1000
 

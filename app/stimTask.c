@@ -96,6 +96,7 @@ extern volatile UINT8 syncCount[4]; //defined in scheduler.c (must be reset upon
 static void interpChannelWaveform( UINT8 chan, UINT8 x, UINT8 *pw, UINT8 *ampl );
 
 
+
  
 //============================
 //    GLOBAL CODE
@@ -103,7 +104,37 @@ static void interpChannelWaveform( UINT8 chan, UINT8 x, UINT8 *pw, UINT8 *ampl )
 void initStimTask( void )
 {
   initPulseGenerator();
+  SetMaxPulse();
   ClearAllActivePatterns();  
+}
+
+/**
+ * @brief Reads the maximum PW/Amp settings from BL parameters and writes them to OD
+ *   0x1DF00    Node 
+ *   0x1DF01    CodeSizeByte1 
+ *   0x1DF02    CodeSizeByte2 
+ *   0x1DF03    CodeSizeByte3 
+ *   0x1DF04    Checksum
+ *   0x1DF05    ChecksumClk
+ *   0x1DF06    MaxPW1 
+ *   0x1DF07    MaxAmp1 
+ *   0x1DF08    MaxPW2 
+ *   0x1DF09    MaxAmp2 
+ *   0x1DF0A    MaxPW3
+ *   0x1DF0B    MaxAmp3 
+ *   0x1DF0C    MaxPW4 
+ *   0x1DF0D    MaxAmp4 
+ */
+void SetMaxPulse( void)
+{
+  for (UNS8 i=0; i<8; i++)
+  {
+    Channel_Config_AmpMax[i] =  *(UINT8   __farflash  *)(0x1DF06 + i);
+    if ((i==1 || i==3 || i==5 || i==7) && Channel_Config_AmpMax[i] > MAX_AMPLITUDE)
+    {
+      Channel_Config_AmpMax[i] = MAX_AMPLITUDE;
+    }
+  }
 }
 
 /**
@@ -364,11 +395,14 @@ volatile void runStimTask( UINT8 chan )
 			}
                         
                         
-                        // safety feature -- don't exceed amplitude max
-                        // default is 2mA for use with a nerve cuff.
+                        // safety feature -- don't exceed amplitude max set in BL parameters
 	                if ( ampl > Channel_Config_AmpMax[y_index + 1])
                         {
                           ampl = Channel_Config_AmpMax[y_index + 1];
+                        }
+                        if ( pw > Channel_Config_AmpMax[y_index])
+                        {
+                          pw = Channel_Config_AmpMax[y_index];
                         }
                         
                         

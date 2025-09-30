@@ -20,7 +20,7 @@
 
 #include "data.h"
 
-#define APP_REV 178
+#define APP_REV 181
 #define PATTERN_ARRAYSIZE 20 /*number of pattern pts */
 
 /* Prototypes of function provided by object dictionnary */

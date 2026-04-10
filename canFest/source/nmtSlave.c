@@ -182,10 +182,6 @@ void processNMTstateChange(CO_Data* d, Message *m)
             SetMaxPulse(); //overwrites what's in restore list with what is in protected flash parameters
           }
           break;
-       
-        case NMT_Init_NV_Memory: //JML: why? what for
-            //if (d->nodeState == Waiting)
-          break;
           
         case NMT_Group_On:
           UpdateActivePatterns((*m).data[2] ,1); //param1 specifies function group
